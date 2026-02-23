@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Crop Suitability Predictor — Northern Province, Sri Lanka</title>
+  <meta name="description"
+    content="XGBoost crop suitability predictions for Northern Province districts of Sri Lanka." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@2.0.1/dist/chartjs-chart-matrix.min.js"></script>
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/light/main.css" />
+  <script src="https://js.arcgis.com/4.31/"></script>
+  <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
+  <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/2.13.2/calcite.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="predictor-page">
+  <nav class="site-nav">
+    <a href="index.html" class="site-nav-logo">
+      <calcite-icon icon="layer" scale="s" style="color:#00a680;flex-shrink:0"></calcite-icon>
+      <div>
+        <div class="snl-heading">Crop Suitability Predictor</div>
+        <div class="snl-desc">Northern Province, Sri Lanka</div>
+      </div>
+    </a>
+    <div class="site-nav-links">
+      <a href="index.html" class="snl active">Predictor</a>
+      <a href="about.html" class="snl">About</a>
+      <a href="methodology.html" class="snl">Methodology</a>
+      <a href="explainability.html" class="snl">Explainability</a>
+    </div>
+  </nav>
+
+  <div class="app-body">
+
+    <aside class="left-panel">
+      <div class="panel-block">
+        <div class="block-header">
+          <calcite-icon icon="filter" scale="s"></calcite-icon>
+          <span>Parameters</span>
+        </div>
+        <div class="field-wrap">
+          <label class="field-label"><calcite-icon icon="map-pin" scale="s"></calcite-icon> District</label>
+          <div class="sel-wrap">
+            <select id="districtSelect" class="csel">
+              <option value="Jaffna">Jaffna</option>
+              <option value="Kilinochchi">Kilinochchi</option>
+              <option value="Mannar">Mannar</option>
+              <option value="Vavuniya">Vavuniya</option>
+              <option value="Mulativu">Mulativu</option>
+            </select>
+            <calcite-icon icon="chevron-down" scale="s" class="sel-arrow"></calcite-icon>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field-wrap">
+            <label class="field-label"><calcite-icon icon="calendar" scale="s"></calcite-icon> Year</label>
+            <div class="sel-wrap">
+              <select id="yearSelect" class="csel">
+                <option value="2026">2026</option>
+                <option value="2027">2027</option>
+                <option value="2028">2028</option>
+              </select>
+              <calcite-icon icon="chevron-down" scale="s" class="sel-arrow"></calcite-icon>
+            </div>
+          </div>
+          <div class="field-wrap">
+            <label class="field-label"><calcite-icon icon="clock" scale="s"></calcite-icon> Month</label>
+            <div class="sel-wrap">
+              <select id="monthSelect" class="csel">
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+              <calcite-icon icon="chevron-down" scale="s" class="sel-arrow"></calcite-icon>
+            </div>
+          </div>
+        </div>
+        <button id="predictBtn" class="predict-btn">
+          <calcite-icon icon="play" scale="s"></calcite-icon> Run Prediction
+        </button>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="panel-block panel-block-grow">
+        <div class="block-header">
+          <calcite-icon icon="graph-histogram" scale="s"></calcite-icon>
+          <span>Prediction Results</span>
+          <span class="result-period" id="resultPeriod"></span>
+        </div>
+        <div class="empty-hint" id="emptyHint">
+          <calcite-icon icon="cursor" scale="m"></calcite-icon>
+          <span>Select parameters above and run prediction</span>
+        </div>
+        <div id="resultsContent" class="hidden">
+          <div class="score-row">
+            <span class="score-lbl">Suitability Score</span>
+            <span class="score-val" id="scoreVal">—</span>
+          </div>
+          <div class="score-track">
+            <div class="score-fill" id="scoreFill"></div>
+          </div>
+          <div class="pill-section">
+            <div class="pill-header suitable-h">
+              <calcite-icon icon="check-circle" scale="s"></calcite-icon>
+              Suitable to Plant
+              <span class="pill-badge suit-badge" id="suitCount">0</span>
+            </div>
+            <div class="pill-grid" id="suitPills"></div>
+          </div>
+          <div class="pill-section">
+            <div class="pill-header not-suit-h">
+              <calcite-icon icon="x-circle" scale="s"></calcite-icon>
+              Not Recommended
+              <span class="pill-badge nosuit-badge" id="noSuitCount">0</span>
+            </div>
+            <div class="pill-grid" id="noSuitPills"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="left-footer" id="leftFooter">
+        <div class="src-item"><calcite-icon icon="data" scale="s"></calcite-icon> Awaiting prediction inputs...</div>
+      </div>
+    </aside>
+
+    <main class="right-panel">
+      <div class="map-block">
+        <div class="right-header">
+          <calcite-icon icon="map" scale="s"></calcite-icon>
+          <span>Northern Province Districts</span>
+          <span class="district-chip" id="districtChip">Jaffna</span>
+          <div class="map-legend">
+            <span class="leg-item"><span class="leg-dot sel-dot"></span>Selected</span>
+            <span class="leg-item"><span class="leg-dot def-dot"></span>Districts</span>
+          </div>
+        </div>
+        <div id="mapView" class="map-view"></div>
+      </div>
+
+      <div class="charts-block">
+        <div class="right-header">
+          <calcite-icon icon="apps" scale="s"></calcite-icon>
+          <span id="chartTitle">Crop Recommendation</span>
+          <div class="tab-bar">
+            <button class="ctab active" data-tab="recommend">Crop Recommendation</button>
+            <button class="ctab" data-tab="heatmap">Year Heatmap</button>
+            <button class="ctab" data-tab="compare">All Districts</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <div id="recommendWrap" class="rec-wrap">
+            <div class="rec-empty">
+              <calcite-icon icon="cursor" scale="m"></calcite-icon>
+              <p>Run a prediction to see crop recommendations.</p>
+            </div>
+          </div>
+          <canvas id="heatmapChart" style="display:none"></canvas>
+          <canvas id="compareChart" style="display:none"></canvas>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    require(["esri/Map", "esri/views/MapView", "esri/layers/FeatureLayer"],
+      function (EsriMap, MapView, FeatureLayer) {
+        const distLayer = new FeatureLayer({
+          url: "https://services1.arcgis.com/tMAq108b7itjkui5/arcgis/rest/services/District_Map/FeatureServer/0",
+          definitionExpression: "District IN ('Jaffna','Kilinochchi','Mannar','Vavuniya','Mullaittivu')",
+          outFields: ["District", "PROVINCE_N"],
+          popupEnabled: false,
+          renderer: { type: "simple", symbol: { type: "simple-fill", color: [0, 166, 128, 0.20], outline: { color: [0, 140, 110, 0.75], width: 1.5 } } },
+          labelingInfo: [{ labelExpressionInfo: { expression: "$feature.District" }, symbol: { type: "text", color: [27, 42, 59, 1], haloColor: [255, 255, 255, 0.9], haloSize: "2px", font: { size: 10, family: "Avenir Next,sans-serif", weight: "bold" } } }]
+        });
+        const map = new EsriMap({ basemap: "gray-vector", layers: [distLayer] });
+        const view = new MapView({ container: "mapView", map, center: [80.28, 9.20], zoom: 8, ui: { components: [] }, popup: { autoOpenEnabled: false }, constraints: { snapToZoom: false } });
+        const toApp = d => d === "Mullaittivu" ? "Mulativu" : d;
+        const toDB = a => a === "Mulativu" ? "Mullaittivu" : a;
+        function draw(sel) {
+          distLayer.renderer = { type: "unique-value", field: "District", defaultSymbol: { type: "simple-fill", color: [0, 166, 128, 0.20], outline: { color: [0, 140, 110, 0.75], width: 1.5 } }, uniqueValueInfos: [{ value: toDB(sel), symbol: { type: "simple-fill", color: [0, 119, 204, 0.55], outline: { color: [255, 255, 255, 1], width: 2.5 } } }] };
+          const chip = document.getElementById("districtChip"); if (chip) chip.textContent = sel;
+        }
+        view.when(() => {
+          draw("Jaffna");
+          view.on("click", evt => view.hitTest(evt).then(res => {
+            const hit = res.results.find(r => r.graphic && r.graphic.layer === distLayer);
+            if (hit && hit.graphic) { const el = document.getElementById("districtSelect"); if (el) { el.value = toApp(hit.graphic.attributes.District); el.dispatchEvent(new Event("change")); } }
+          }));
+        });
+        window.setHighlightDistrict = draw;
+      });
+  </script>
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Explainability — Crop Suitability</title>
+    <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/2.13.2/calcite.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="content-page">
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-nav-logo">
+            <calcite-icon icon="layer" scale="s" style="color:#00a680;flex-shrink:0"></calcite-icon>
+            <div>
+                <div class="snl-heading">Crop Suitability Predictor</div>
+                <div class="snl-desc">Northern Province, Sri Lanka</div>
+            </div>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html" class="snl">Predictor</a>
+            <a href="about.html" class="snl">About</a>
+            <a href="methodology.html" class="snl">Methodology</a>
+            <a href="explainability.html" class="snl active">Explainability</a>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-text">
+            <h1>Explainability, Discussion &amp; References</h1>
+            <p>SHAP feature importance · Model limitations · Ethical considerations · Citations</p>
+        </div>
+    </div>
+
+    <div class="page-tabs">
+        <button class="page-tab active" onclick="showTab(0)"><span class="tab-num">1</span> SHAP Analysis</button>
+        <button class="page-tab" onclick="showTab(1)"><span class="tab-num">2</span> Limitations</button>
+        <button class="page-tab" onclick="showTab(2)"><span class="tab-num">3</span> References</button>
+    </div>
+
+    <div class="tab-body">
+
+        <!-- Tab 1: SHAP -->
+        <div class="tab-pane active" id="tab-0">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>SHAP Explainability Method</h3>
+                    </div>
+                    <p>SHAP (SHapley Additive exPlanations) uses game-theory to attribute each prediction to individual
+                        input features. Applied via <code>shap.TreeExplainer</code>, which is optimised for gradient
+                        boosted trees.</p>
+                    <ul style="margin-top:8px">
+                        <li><strong>Global importance:</strong> which features drive the model most overall</li>
+                        <li><strong>Local importance:</strong> why a specific prediction was made for one row</li>
+                        <li><strong>Direction:</strong> shows whether a feature pushes toward Suitable or Not Suitable
+                        </li>
+                    </ul>
+                    <div class="callout" style="margin-top:8px"><strong>Key insight:</strong> Cumulative rainfall (r3h,
+                        r1h) matters far more than short-term 10-day values — sustained seasonal patterns drive crop
+                        suitability.</div>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Top Feature Importances — Groundnut</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Feature</th>
+                                <th>Interpretation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>r3h — 3-month rainfall</td>
+                                <td>Sustained rainfall strongest driver. High r3h → suitable.</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>r1h — 1-month rainfall</td>
+                                <td>Recent moisture is second strongest signal.</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>rfq — Rainfall anomaly %</td>
+                                <td>Above-average rainfall increases suitability.</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>month — Month number</td>
+                                <td>Maha season (Oct–Feb) shows higher suitability.</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>rfh — 10-day rainfall</td>
+                                <td>Low importance — short-term rain alone insufficient.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Limitations -->
+        <div class="tab-pane" id="tab-1">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Model Limitations</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Expert-encoded labels:</strong> Suitability thresholds from RARDC guidelines — don't
+                            capture soil type, temperature, irrigation, or pest pressure</li>
+                        <li><strong>Future-year predictions:</strong> 2027–2028 based on historical monthly averages —
+                            not actual meteorological forecasts</li>
+                        <li><strong>Climate change:</strong> Model trained on 1981–2026 data — long-term rainfall
+                            pattern shifts may reduce future accuracy</li>
+                        <li><strong>Mulativu district:</strong> Fewer historical observations may reduce reliability
+                            compared to Jaffna or Kilinochchi</li>
+                        <li><strong>Class imbalance:</strong> Onion and Grapes have fewer "suitable" examples —
+                            predictions for these crops are less reliable</li>
+                    </ul>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Ethical Considerations</h3>
+                    </div>
+                    <ul>
+                        <li><strong>No personal data:</strong> Fully open UN and government datasets. No individual
+                            farmer data, fully GDPR-compliant</li>
+                        <li><strong>Decision support only:</strong> This tool is not a definitive agricultural authority
+                            — it supports, not replaces, expert consultation</li>
+                        <li><strong>Cultural sensitivity:</strong> Crop recommendations should always be combined with
+                            local traditional knowledge</li>
+                        <li><strong>Transparency:</strong> SHAP values are provided to explain every prediction,
+                            preventing blind trust in model outputs</li>
+                    </ul>
+                    <div class="callout"><strong>Intended use:</strong> Combine predictions with local expert guidance
+                        before making planting decisions.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: References -->
+        <div class="tab-pane" id="tab-2">
+            <div class="pg-card-full">
+                <div class="pg-card-hdr" style="margin-bottom:14px"><span class="pg-num">3</span>
+                    <h3>Academic &amp; Data References</h3>
+                </div>
+                <ol class="ref-list">
+                    <li data-num="1">WFP. <em>Sri Lanka: Rainfall Indicators at Subnational Level.</em> Humanitarian
+                        Data Exchange (HDX). <a href="https://data.humdata.org/dataset/lka-rainfall-subnational"
+                            target="_blank">data.humdata.org</a></li>
+                    <li data-num="2">Dept. of Agriculture Sri Lanka. <em>RARDC Kilinochchi Crop Cultivation Guide.</em>
+                        <a href="https://doa.gov.lk/fcrdi-rardckilinochchi-crops/" target="_blank">doa.gov.lk</a></li>
+                    <li data-num="3">Chen T. &amp; Guestrin C. (2016). <em>XGBoost: A Scalable Tree Boosting
+                            System.</em> Proceedings of ACM KDD 2016. <a
+                            href="https://dl.acm.org/doi/10.1145/2939672.2939785" target="_blank">dl.acm.org</a></li>
+                    <li data-num="4">Lundberg S.M. &amp; Lee S. (2017). <em>A Unified Approach to Interpreting Model
+                            Predictions.</em> NeurIPS 2017. <a
+                            href="https://papers.nips.cc/paper_files/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html"
+                            target="_blank">papers.nips.cc</a></li>
+                    <li data-num="5">Dept. of Census &amp; Statistics Sri Lanka. <em>Paddy Statistics.</em> <a
+                            href="https://statistics.gov.lk/Agriculture/StaticalInformation/PaddyStatistics"
+                            target="_blank">statistics.gov.lk</a></li>
+                    <li data-num="6">Funk C. et al. (2015). <em>The Climate Hazards Infrared Precipitation with Stations
+                            — a new environmental record for monitoring extremes.</em> Scientific Data 2, 150066. <a
+                            href="https://www.nature.com/articles/sdata201566" target="_blank">nature.com</a></li>
+                </ol>
+                <p style="margin-top:16px;font-size:12px;color:#718096">Machine Learning Assignment · 2026 · No personal
+                    data used · All data from publicly available UN and government sources.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(idx) {
+            document.querySelectorAll('.page-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+        }
+    </script>
+</body>
+
+</html>

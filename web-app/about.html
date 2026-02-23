@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>About — Crop Suitability</title>
+    <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/2.13.2/calcite.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="content-page">
+
+    <!-- Fixed site nav -->
+    <nav class="site-nav">
+        <a href="index.html" class="site-nav-logo">
+            <calcite-icon icon="layer" scale="s" style="color:#00a680;flex-shrink:0"></calcite-icon>
+            <div>
+                <div class="snl-heading">Crop Suitability Predictor</div>
+                <div class="snl-desc">Northern Province, Sri Lanka</div>
+            </div>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html" class="snl">Predictor</a>
+            <a href="about.html" class="snl active">About</a>
+            <a href="methodology.html" class="snl">Methodology</a>
+            <a href="explainability.html" class="snl">Explainability</a>
+        </div>
+    </nav>
+
+    <!-- Compact hero -->
+    <div class="page-hero">
+        <div class="page-hero-text">
+            <h1>Problem Definition &amp; Dataset</h1>
+            <p>Background · Data source · Input features · Preprocessing steps</p>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-val">5,280</div>
+                <div class="hero-stat-lbl">Rows Used</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">5</div>
+                <div class="hero-stat-lbl">Districts</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">10</div>
+                <div class="hero-stat-lbl">Crops</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">45yr</div>
+                <div class="hero-stat-lbl">1981–2026</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">92%</div>
+                <div class="hero-stat-lbl">Avg Accuracy</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="page-tabs">
+        <button class="page-tab active" onclick="showTab(0)"><span class="tab-num">1</span> Problem</button>
+        <button class="page-tab" onclick="showTab(1)"><span class="tab-num">2</span> Data Source</button>
+        <button class="page-tab" onclick="showTab(2)"><span class="tab-num">3</span> Features</button>
+        <button class="page-tab" onclick="showTab(3)"><span class="tab-num">4</span> Preprocessing</button>
+    </div>
+
+    <!-- Tab body -->
+    <div class="tab-body">
+
+        <!-- Tab 1: Problem -->
+        <div class="tab-pane active" id="tab-0">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Research Context</h3>
+                    </div>
+                    <p>Sri Lanka's Northern Province relies heavily on agriculture, but <strong>unpredictable rainfall
+                            variability</strong> makes crop selection difficult. Poor decisions lead to:</p>
+                    <ul>
+                        <li>Significant yield losses and wasted resources</li>
+                        <li>Reduced food security in an already vulnerable region</li>
+                        <li>Economic hardship for smallholder farmers</li>
+                        <li>Ineffective use of seasonal rainfall patterns</li>
+                    </ul>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Research Question</h3>
+                    </div>
+                    <div class="callout">
+                        <strong>Research Question:</strong><br />
+                        "Given rainfall conditions in a Northern Province district at a specific time, which crops are
+                        suitable to plant?"
+                    </div>
+                    <p style="margin-top:8px">This tool bridges the gap between complex meteorological data and
+                        practical agricultural decisions — giving farmers a data-driven answer to their most critical
+                        question.</p>
+                    <p><strong>Scope:</strong> Jaffna, Kilinochchi, Vavuniya, Mannar and Mullaitivu districts. 10
+                        commonly grown crops assessed.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Data Source -->
+        <div class="tab-pane" id="tab-1">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Primary Dataset</h3>
+                    </div>
+                    <p><strong>Sri Lanka Rainfall Indicators at Subnational Level</strong> published by <strong>WFP /
+                            HDX</strong>. Computed from CHIRPS v2 satellite rainfall + CHIRPS-GEFS forecasts, aggregated
+                        to district level every 10 days.</p>
+                    <div class="callout" style="margin-top:6px"><strong>Source:</strong> data.humdata.org — Open UN
+                        humanitarian dataset. No personal data, fully compliant with ethical requirements.</div>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Dataset Properties</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Full dataset rows</td>
+                                <td>55,250</td>
+                            </tr>
+                            <tr>
+                                <td>Rows used (Northern Province)</td>
+                                <td>5,280</td>
+                            </tr>
+                            <tr>
+                                <td>Date range</td>
+                                <td>Jan 1981 – Feb 2026</td>
+                            </tr>
+                            <tr>
+                                <td>Dekads per month</td>
+                                <td>3 (1st, 11th, 21st)</td>
+                            </tr>
+                            <tr>
+                                <td>Training rows (final version)</td>
+                                <td>4,320</td>
+                            </tr>
+                            <tr>
+                                <td>Train / Test split</td>
+                                <td>80% / 20%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Features -->
+        <div class="tab-pane" id="tab-2">
+            <div class="pg-card-full">
+                <div class="pg-card-hdr" style="margin-bottom:12px"><span class="pg-num">3</span>
+                    <h3>Input Features &amp; Target Labels</h3>
+                </div>
+                <table class="pg-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Description</th>
+                            <th>Unit</th>
+                            <th>Importance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>rfh</td>
+                            <td>10-day (dekadal) rainfall amount</td>
+                            <td>mm</td>
+                            <td>Moderate</td>
+                        </tr>
+                        <tr>
+                            <td>rfh_avg</td>
+                            <td>Long-term average dekadal rainfall</td>
+                            <td>mm</td>
+                            <td>Moderate</td>
+                        </tr>
+                        <tr>
+                            <td>r1h</td>
+                            <td>1-month rolling rainfall total</td>
+                            <td>mm</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>r1h_avg</td>
+                            <td>1-month long-term average</td>
+                            <td>mm</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>r3h</td>
+                            <td>3-month rolling rainfall total</td>
+                            <td>mm</td>
+                            <td>Very High</td>
+                        </tr>
+                        <tr>
+                            <td>r3h_avg</td>
+                            <td>3-month long-term average</td>
+                            <td>mm</td>
+                            <td>Very High</td>
+                        </tr>
+                        <tr>
+                            <td>rfq</td>
+                            <td>10-day rainfall anomaly %</td>
+                            <td>%</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>r1q</td>
+                            <td>1-month rainfall anomaly %</td>
+                            <td>%</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>r3q</td>
+                            <td>3-month rainfall anomaly %</td>
+                            <td>%</td>
+                            <td>High</td>
+                        </tr>
+                        <tr>
+                            <td>month</td>
+                            <td>Month number (1–12)</td>
+                            <td>—</td>
+                            <td>High</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="callout" style="margin-top:12px"><strong>Target (10 binary labels):</strong> Groundnut ·
+                    Cowpea · FingerMillet · Blackgram · Greengram · Onion · Maize · Chili · Guava · Grapes &nbsp;(1 =
+                    Suitable, 0 = Not Suitable)</div>
+            </div>
+        </div>
+
+        <!-- Tab 4: Preprocessing -->
+        <div class="tab-pane" id="tab-3">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Filtering &amp; Cleaning</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Province filter:</strong> PCODEs LK41–LK45 (Northern Province) → 55,250 → 5,280 rows
+                        </li>
+                        <li><strong>Version filter:</strong> Only "final" rows kept for training → 4,320 rows</li>
+                        <li><strong>Missing values:</strong> Rows missing critical indicators dropped; remaining NaNs
+                            filled with 0</li>
+                        <li><strong>Train / Test split:</strong> 80 / 20 with random_state = 42 for full reproducibility
+                        </li>
+                    </ul>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Label Engineering</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Source:</strong> RARDC Kilinochchi crop agronomic guidelines (Sri Lanka Dept. of
+                            Agriculture)</li>
+                        <li><strong>Method:</strong> Expert-encoded rule set — rainfall thresholds converted to binary
+                            suitability per crop</li>
+                        <li><strong>Classes:</strong> 1 = Suitable, 0 = Not Suitable (multi-label, one per crop)</li>
+                        <li><strong>Bias check:</strong> Class distribution reviewed per crop; Onion and Grapes showed
+                            higher imbalance</li>
+                    </ul>
+                    <div class="callout"><strong>Ethical note:</strong> No personal data. Fully open UN + government
+                        sources. Complies with all data privacy requirements.</div>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- /tab-body -->
+
+    <script>
+        function showTab(idx) {
+            document.querySelectorAll('.page-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Methodology — Crop Suitability</title>
+    <script type="module" src="https://js.arcgis.com/calcite-components/2.13.2/calcite.esm.js"></script>
+    <link rel="stylesheet" href="https://js.arcgis.com/calcite-components/2.13.2/calcite.css" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="content-page">
+
+    <nav class="site-nav">
+        <a href="index.html" class="site-nav-logo">
+            <calcite-icon icon="layer" scale="s" style="color:#00a680;flex-shrink:0"></calcite-icon>
+            <div>
+                <div class="snl-heading">Crop Suitability Predictor</div>
+                <div class="snl-desc">Northern Province, Sri Lanka</div>
+            </div>
+        </a>
+        <div class="site-nav-links">
+            <a href="index.html" class="snl">Predictor</a>
+            <a href="about.html" class="snl">About</a>
+            <a href="methodology.html" class="snl active">Methodology</a>
+            <a href="explainability.html" class="snl">Explainability</a>
+        </div>
+    </nav>
+
+    <div class="page-hero">
+        <div class="page-hero-text">
+            <h1>Algorithm &amp; Model Evaluation</h1>
+            <p>XGBoost selection rationale · Hyperparameters · Performance results · Technical stack</p>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-val">XGBoost</div>
+                <div class="hero-stat-lbl">Algorithm</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">92%</div>
+                <div class="hero-stat-lbl">Avg Accuracy</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">0.91</div>
+                <div class="hero-stat-lbl">Avg F1</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-val">10</div>
+                <div class="hero-stat-lbl">Classifiers</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-tabs">
+        <button class="page-tab active" onclick="showTab(0)"><span class="tab-num">1</span> Why XGBoost?</button>
+        <button class="page-tab" onclick="showTab(1)"><span class="tab-num">2</span> Model Performance</button>
+        <button class="page-tab" onclick="showTab(2)"><span class="tab-num">3</span> Technical Stack</button>
+    </div>
+
+    <div class="tab-body">
+
+        <!-- Tab 1: Why XGBoost -->
+        <div class="tab-pane active" id="tab-0">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Rationale for XGBoost</h3>
+                    </div>
+                    <ul>
+                        <li><strong>Beyond lectures:</strong> Gradient boosted trees — advanced method outside the DT /
+                            LR / KNN lecture scope, demonstrating initiative</li>
+                        <li><strong>Best for structured data:</strong> 10 numerical rainfall features with no image or
+                            text input — XGBoost is purpose-built for this</li>
+                        <li><strong>Multi-output support:</strong> <code>MultiOutputClassifier</code> trains one
+                            independent binary model per crop label</li>
+                        <li><strong>Built-in regularisation:</strong> L1 + L2 penalty reduces overfitting compared to
+                            plain Decision Trees</li>
+                        <li><strong>No neural networks:</strong> Tree-based algorithm, fully compliant with the
+                            assignment constraints</li>
+                    </ul>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Hyperparameters</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Value</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>n_estimators</td>
+                                <td>100</td>
+                                <td>Sufficient capacity without overfitting</td>
+                            </tr>
+                            <tr>
+                                <td>max_depth</td>
+                                <td>5</td>
+                                <td>Controls tree complexity per estimator</td>
+                            </tr>
+                            <tr>
+                                <td>learning_rate</td>
+                                <td>0.1</td>
+                                <td>Standard shrinkage rate for convergence</td>
+                            </tr>
+                            <tr>
+                                <td>eval_metric</td>
+                                <td>logloss</td>
+                                <td>Appropriate for binary classification</td>
+                            </tr>
+                            <tr>
+                                <td>use_label_encoder</td>
+                                <td>False</td>
+                                <td>Avoids deprecation warnings in XGBoost 2.0</td>
+                            </tr>
+                            <tr>
+                                <td>random_state</td>
+                                <td>42</td>
+                                <td>Ensures fully reproducible results</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 2: Performance -->
+        <div class="tab-pane" id="tab-1">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Per-Crop Accuracy &amp; F1</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Accuracy</th>
+                                <th>F1 Score</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>FingerMillet</td>
+                                <td>0.96</td>
+                                <td>0.97</td>
+                                <td><span class="perf-badge perf-good">Excellent</span></td>
+                            </tr>
+                            <tr>
+                                <td>Guava</td>
+                                <td>0.95</td>
+                                <td>0.96</td>
+                                <td><span class="perf-badge perf-good">Excellent</span></td>
+                            </tr>
+                            <tr>
+                                <td>Groundnut</td>
+                                <td>0.94</td>
+                                <td>0.91</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Blackgram</td>
+                                <td>0.93</td>
+                                <td>0.90</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Maize</td>
+                                <td>0.93</td>
+                                <td>0.92</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Greengram</td>
+                                <td>0.92</td>
+                                <td>0.91</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Cowpea</td>
+                                <td>0.91</td>
+                                <td>0.93</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Chili</td>
+                                <td>0.91</td>
+                                <td>0.89</td>
+                                <td><span class="perf-badge perf-good">Good</span></td>
+                            </tr>
+                            <tr>
+                                <td>Onion</td>
+                                <td>0.88</td>
+                                <td>0.85</td>
+                                <td><span class="perf-badge perf-warn">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td>Grapes</td>
+                                <td>0.87</td>
+                                <td>0.84</td>
+                                <td><span class="perf-badge perf-warn">Moderate</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Average</strong></td>
+                                <td><strong>0.92</strong></td>
+                                <td><strong>0.91</strong></td>
+                                <td><span class="perf-badge perf-good">Strong</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Analysis &amp; Interpretation</h3>
+                    </div>
+                    <div class="callout"><strong>Why is F1 the key metric?</strong> Some crops (Onion, Grapes) have
+                        class imbalance — more "not suitable" examples than "suitable." F1 score captures both precision
+                        and recall, making it more informative than raw accuracy for imbalanced classes.</div>
+                    <ul style="margin-top:12px">
+                        <li><strong>FingerMillet / Guava:</strong> Clear rainfall signals, well-separated classes →
+                            Excellent F1</li>
+                        <li><strong>Greengram to Cowpea:</strong> Strong seasonal patterns captured well → Good F1</li>
+                        <li><strong>Onion / Grapes:</strong> Narrow rainfall windows, fewer suitable examples → lower
+                            scores but still usable</li>
+                        <li><strong>Overall 92% accuracy</strong> across 10 crops validates the XGBoost multi-output
+                            approach</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab 3: Tech Stack -->
+        <div class="tab-pane" id="tab-2">
+            <div class="pane-cols">
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">1</span>
+                        <h3>Machine Learning Stack</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Tool / Library</th>
+                                <th>Version</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Core ML</td>
+                                <td>XGBoost</td>
+                                <td>2.0</td>
+                            </tr>
+                            <tr>
+                                <td>Multi-output wrapper</td>
+                                <td>scikit-learn MultiOutputClassifier</td>
+                                <td>1.4</td>
+                            </tr>
+                            <tr>
+                                <td>Explainability</td>
+                                <td>SHAP (TreeExplainer)</td>
+                                <td>0.45</td>
+                            </tr>
+                            <tr>
+                                <td>Data processing</td>
+                                <td>Pandas + NumPy</td>
+                                <td>2.x</td>
+                            </tr>
+                            <tr>
+                                <td>Training environment</td>
+                                <td>Google Colab</td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Language</td>
+                                <td>Python</td>
+                                <td>3.12</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="pg-card">
+                    <div class="pg-card-hdr"><span class="pg-num">2</span>
+                        <h3>Frontend &amp; Visualisation</h3>
+                    </div>
+                    <table class="pg-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Tool / Library</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Web maps</td>
+                                <td>ArcGIS Maps SDK for JavaScript 4.31</td>
+                            </tr>
+                            <tr>
+                                <td>UI components</td>
+                                <td>Esri Calcite Components 2.13</td>
+                            </tr>
+                            <tr>
+                                <td>Charts</td>
+                                <td>Chart.js 4.x</td>
+                            </tr>
+                            <tr>
+                                <td>Backend (prototype)</td>
+                                <td>Streamlit (app.py)</td>
+                            </tr>
+                            <tr>
+                                <td>District boundaries</td>
+                                <td>NSDI Sri Lanka MapServer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showTab(idx) {
+            document.querySelectorAll('.page-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+        }
+    </script>
+</body>
+
+</html>

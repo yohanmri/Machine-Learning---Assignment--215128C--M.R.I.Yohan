@@ -1,0 +1,131 @@
+district,year,month,suitable_crops,count
+Kilinochchi,2026,1,"Cowpea, FingerMillet, Maize, Guava",4
+Kilinochchi,2026,2,"Cowpea, FingerMillet, Guava",3
+Kilinochchi,2027,1,"Cowpea, FingerMillet, Maize, Guava",4
+Kilinochchi,2027,2,"Groundnut, Cowpea, FingerMillet, Greengram, Maize, Guava",6
+Kilinochchi,2027,3,"Cowpea, FingerMillet, Blackgram, Greengram, Grapes",5
+Kilinochchi,2027,4,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Kilinochchi,2027,5,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Kilinochchi,2027,6,Grapes,1
+Kilinochchi,2027,7,Grapes,1
+Kilinochchi,2027,8,Grapes,1
+Kilinochchi,2027,9,Grapes,1
+Kilinochchi,2027,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Kilinochchi,2027,11,"FingerMillet, Guava",2
+Kilinochchi,2027,12,"FingerMillet, Guava",2
+Kilinochchi,2028,1,"Cowpea, FingerMillet, Maize, Guava",4
+Kilinochchi,2028,2,"Groundnut, Cowpea, FingerMillet, Greengram, Maize, Guava",6
+Kilinochchi,2028,3,"Cowpea, FingerMillet, Blackgram, Greengram, Grapes",5
+Kilinochchi,2028,4,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Kilinochchi,2028,5,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Kilinochchi,2028,6,Grapes,1
+Kilinochchi,2028,7,Grapes,1
+Kilinochchi,2028,8,Grapes,1
+Kilinochchi,2028,9,Grapes,1
+Kilinochchi,2028,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Kilinochchi,2028,11,"FingerMillet, Guava",2
+Kilinochchi,2028,12,"FingerMillet, Guava",2
+Jaffna,2026,1,"Cowpea, FingerMillet, Maize, Guava",4
+Jaffna,2026,2,"Cowpea, FingerMillet",2
+Jaffna,2027,1,"Cowpea, FingerMillet, Maize, Guava",4
+Jaffna,2027,2,"Groundnut, Cowpea, FingerMillet, Greengram, Maize, Guava",6
+Jaffna,2027,3,"FingerMillet, Blackgram, Greengram, Grapes",4
+Jaffna,2027,4,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Jaffna,2027,5,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Jaffna,2027,6,Grapes,1
+Jaffna,2027,7,Grapes,1
+Jaffna,2027,8,Grapes,1
+Jaffna,2027,9,Grapes,1
+Jaffna,2027,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Jaffna,2027,11,"FingerMillet, Guava",2
+Jaffna,2027,12,"FingerMillet, Guava",2
+Jaffna,2028,1,"Cowpea, FingerMillet, Maize, Guava",4
+Jaffna,2028,2,"Groundnut, Cowpea, FingerMillet, Greengram, Maize, Guava",6
+Jaffna,2028,3,"FingerMillet, Blackgram, Greengram, Grapes",4
+Jaffna,2028,4,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Jaffna,2028,5,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Jaffna,2028,6,Grapes,1
+Jaffna,2028,7,Grapes,1
+Jaffna,2028,8,Grapes,1
+Jaffna,2028,9,Grapes,1
+Jaffna,2028,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Jaffna,2028,11,"FingerMillet, Guava",2
+Jaffna,2028,12,"FingerMillet, Guava",2
+Mannar,2026,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mannar,2026,2,"Cowpea, FingerMillet, Guava",3
+Mannar,2027,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mannar,2027,2,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Guava",7
+Mannar,2027,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2027,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2027,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2027,6,Grapes,1
+Mannar,2027,7,Grapes,1
+Mannar,2027,8,Grapes,1
+Mannar,2027,9,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Mannar,2027,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Mannar,2027,11,"FingerMillet, Guava",2
+Mannar,2027,12,"FingerMillet, Guava",2
+Mannar,2028,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mannar,2028,2,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Guava",7
+Mannar,2028,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2028,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2028,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mannar,2028,6,Grapes,1
+Mannar,2028,7,Grapes,1
+Mannar,2028,8,Grapes,1
+Mannar,2028,9,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Mannar,2028,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Mannar,2028,11,"FingerMillet, Guava",2
+Mannar,2028,12,"FingerMillet, Guava",2
+Vavuniya,2026,1,"Cowpea, FingerMillet, Maize, Guava",4
+Vavuniya,2026,2,"Cowpea, FingerMillet, Guava",3
+Vavuniya,2027,1,"Cowpea, FingerMillet, Maize, Guava",4
+Vavuniya,2027,2,"Cowpea, FingerMillet, Maize, Guava",4
+Vavuniya,2027,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Vavuniya,2027,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2027,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2027,6,"Cowpea, FingerMillet, Blackgram, Greengram, Grapes",5
+Vavuniya,2027,7,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Vavuniya,2027,8,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Vavuniya,2027,9,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2027,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Vavuniya,2027,11,"FingerMillet, Guava",2
+Vavuniya,2027,12,"FingerMillet, Guava",2
+Vavuniya,2028,1,"Cowpea, FingerMillet, Maize, Guava",4
+Vavuniya,2028,2,"Cowpea, FingerMillet, Maize, Guava",4
+Vavuniya,2028,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Vavuniya,2028,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2028,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2028,6,"Cowpea, FingerMillet, Blackgram, Greengram, Grapes",5
+Vavuniya,2028,7,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Vavuniya,2028,8,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Vavuniya,2028,9,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Vavuniya,2028,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Vavuniya,2028,11,"FingerMillet, Guava",2
+Vavuniya,2028,12,"FingerMillet, Guava",2
+Mulativu,2026,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mulativu,2026,2,"Cowpea, FingerMillet, Guava",3
+Mulativu,2027,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mulativu,2027,2,"Cowpea, FingerMillet, Maize, Guava",4
+Mulativu,2027,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Mulativu,2027,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mulativu,2027,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mulativu,2027,6,Grapes,1
+Mulativu,2027,7,Grapes,1
+Mulativu,2027,8,Grapes,1
+Mulativu,2027,9,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Mulativu,2027,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Mulativu,2027,11,"FingerMillet, Guava",2
+Mulativu,2027,12,"FingerMillet, Guava",2
+Mulativu,2028,1,"Cowpea, FingerMillet, Maize, Guava",4
+Mulativu,2028,2,"Cowpea, FingerMillet, Maize, Guava",4
+Mulativu,2028,3,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Chili, Guava, Grapes",8
+Mulativu,2028,4,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mulativu,2028,5,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava, Grapes",9
+Mulativu,2028,6,Grapes,1
+Mulativu,2028,7,Grapes,1
+Mulativu,2028,8,Grapes,1
+Mulativu,2028,9,"Cowpea, FingerMillet, Blackgram, Greengram, Chili, Grapes",6
+Mulativu,2028,10,"Groundnut, Cowpea, FingerMillet, Blackgram, Greengram, Maize, Chili, Guava",8
+Mulativu,2028,11,"FingerMillet, Guava",2
+Mulativu,2028,12,"FingerMillet, Guava",2
